@@ -1,0 +1,7 @@
+typer
+requests
+python-dotenv
+fastapi
+uvicorn
+pydantic
+rich
