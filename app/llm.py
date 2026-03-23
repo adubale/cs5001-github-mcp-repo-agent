@@ -31,9 +31,12 @@ class OllamaClient:
         resp = requests.post(f"{self.host}/api/chat", json=payload, timeout=120)
         resp.raise_for_status()
         data = resp.json()
-        content = data["message"]["content"]
+        content = data["message"]["content"].strip()
 
-        try:
-            return json.loads(content)
-        except json.JSONDecodeError as e:
-            raise RuntimeError(f"Ollama returned invalid JSON:\n{content}") from e
+        # strip ```json ... ``` if present
+        if content.startswith("```"):
+            content = content.strip("`")
+            content = content.replace("json", "", 1).strip()
+
+        return json.loads(content)
+

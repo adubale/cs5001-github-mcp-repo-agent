@@ -19,8 +19,8 @@ def gh_pr_view(number: int) -> Dict[str, Any]:
 
 
 def gh_create_issue(title: str, body: str) -> Dict[str, Any]:
-    out = run(["gh", "issue", "create", "--title", title, "--body", body, "--json", "url,number,title"])
-    return json.loads(out)
+    url = run(["gh", "issue", "create", "--title", title, "--body", body]).strip()
+    return {"url": url, "title": title}
 
 
 def gh_create_pr(title: str, body: str, base: Optional[str], head: Optional[str]) -> Dict[str, Any]:
@@ -29,5 +29,5 @@ def gh_create_pr(title: str, body: str, base: Optional[str], head: Optional[str]
         cmd.extend(["--base", base])
     if head:
         cmd.extend(["--head", head])
-    out = run(cmd + ["--json", "url,number,title"])
-    return json.loads(out)
+    url = run(cmd).strip()
+    return {"url": url, "title": title}
